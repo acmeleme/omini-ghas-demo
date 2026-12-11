@@ -11,11 +11,10 @@ def conectar():
 
 @app.route("/search")
 def search():
-    # VULNERAVEL: SQL injection (entrada concatenada na query)
     q = request.args.get("q", "")
     conn = conectar()
     rows = conn.execute(
-        "SELECT id, nome FROM produtos WHERE nome = '" + q + "'"
+        "SELECT id, nome FROM produtos WHERE nome = ?", (q,)
     ).fetchall()
     return str(rows)
 
