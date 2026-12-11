@@ -1,6 +1,7 @@
 import sqlite3
 
 from flask import Flask, request
+from markupsafe import escape
 
 app = Flask(__name__)
 
@@ -23,7 +24,7 @@ def search():
 def hello():
     # VULNERAVEL: XSS refletido (entrada devolvida sem escape)
     nome = request.args.get("nome", "")
-    return "<h1>Ola, " + nome + "</h1>"
+    return "<h1>Ola, " + str(escape(nome)) + "</h1>"
 
 
 if __name__ == "__main__":
